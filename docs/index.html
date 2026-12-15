@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECEP AYI ZİKİRLERİ — Uygulama</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@300;500;800&display=swap');
+:root{--bg:#061925;--ink:#0a0f1a;--gold:#c8a14a;--gold-bright:#e6c95a;--cream:#f4eeda;--navy:#08183a;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Inter',system-ui,sans-serif;line-height:1.35;min-height:100vh}
+
+/* Tek görsel odaklı header - gerçek ref görsel */
+.hero{position:relative;width:100%;height:520px;overflow:hidden;background:#021326;display:flex;align-items:center;justify-content:center}
+.hero img{width:100%;max-width:720px;height:auto;object-fit:contain;display:block;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(200,161,74,.2);filter:brightness(.95) contrast(1.05)}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,25,37,.35) 0%,rgba(6,25,37,.55) 60%,rgba(6,25,37,.92) 100%);pointer-events:none}
+.hero .title-box{position:absolute;bottom:32px;left:24px;right:24px;text-align:center;z-index:2}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.6rem;font-weight:600;color:var(--cream);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.7);line-height:1.05}
+.hero h1 span{display:block;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:300;color:var(--gold-bright);letter-spacing:.22em;text-transform:uppercase;margin-top:10px;opacity:.95}
+
+/* Tek ekran odaklı - sade */
+.container{max-width:720px;margin:0 auto;padding:28px 22px 60px}
+
+.card{background:linear-gradient(175deg,#0d2a19 0%,#08183a 100%);border:1px solid rgba(200,161,74,.22);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(4,13,38,.5),inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:24px}
+.card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:var(--cream);margin-bottom:6px;border-bottom:1px solid rgba(200,161,74,.2);padding-bottom:10px}
+.card .sub{color:#b8a98a;font-size:.88rem;margin-bottom:16px}
+
+/* Sayaç - gerçekçi, büyük, ortada */
+.counter-area{display:flex;align-items:center;justify-content:center;gap:24px;margin:22px 0;flex-wrap:wrap}
+.counter-ring{width:170px;height:170px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 35% 35%,#1a7a58,#0b2e1f);box-shadow:0 0 0 8px rgba(200,161,74,.12),inset 0 0 40px rgba(200,161,74,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.counter-ring .big{font-size:2.8rem;font-weight:800;color:var(--cream);line-height:1;letter-spacing:-.04em}
+.counter-ring .small{font-size:.75rem;color:var(--gold-bright);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+.counter-ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(200,161,74,.12);pointer-events:none}
+
+/* Butonlar - koyu yeşil / altın */
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.controls button{padding:14px 22px;border-radius:14px;border:none;font-weight:700;font-size:1rem;cursor:pointer;transition:.15s;box-shadow:0 6px 18px rgba(0,0,0,.35);user-select:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold),#a8842e);color:var(--navy);}
+.btn-dark{background:#102b20;color:var(--cream);border:1px solid rgba(255,255,255,.1);}
+.btn-dark:hover{border-color:var(--gold);}
+.controls button:active{transform:translateY(1px)}
+
+/* Zikir listesi - tek sütun, sade */
+.zikir-row{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.zikir-row .n{flex:1;font-weight:500;color:var(--cream);font-size:.95rem}
+.zikir-row .c{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;font-size:.9rem;min-width:70px;text-align:right}
+.zikir-row.done .n{color:#d4cfae}
+.zikir-row.done .c{color:#8fcfa0}
+
+/* 29 gün birleşik notu */
+.merge-note{margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(200,161,74,.1);border:1px solid rgba(200,161,74,.3);font-size:.88rem;color:#e8dcc8;line-height:1.55}
+.merge-note strong{color:var(--gold);font-weight:600}
+
+/* Ayarlar - minimal */
+.setting{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.setting span{font-size:.92rem;color:#d6cbb8}
+.toggle{width:46px;height:24px;background:#2e3a2f;border-radius:999px;cursor:pointer;position:relative;transition:.2s;border:1px solid rgba(255,255,255,.12)}
+.toggle.on{background:linear-gradient(180deg,var(--e),var(--e2))}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--c);transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.toggle.on::after{left:25px}
+
+/* Tamamlanma kutusu */
+.complete-box{margin-top:16px;padding:24px;border-radius:20px;background:linear-gradient(175deg,#0f3d2b,#08183a);border:1px solid rgba(200,161,74,.3);text-align:center}
+.complete-box h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gb);margin-bottom:6px}
+.complete-box p{color:#c4bca5;font-size:.9rem;margin-bottom:12px}
+.complete-box .pr{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,255,255,.06);border-radius:10px;border:1px solid rgba(255,255,255,.1);font-size:.9rem;color:var(--c);margin:4px}
+.complete-box .pr .cb{width:22px;height:22px;border-radius:5px;border:2px solid var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--g);cursor:pointer;font-weight:bold}
+
+/* Footer */
+footer{padding:24px 0;text-align:center;color:#6a6354;font-size:.8rem;border-top:1px solid rgba(255,255,255,.08);margin-top:40px}
+</style>
+</head>
+<body>
+
+<!-- Hero: gerçek referans görsel -->
+<section class="hero" aria-label="Uygulama görseli">
+  <img src="assets/app_ref.png" alt="Recep Ayı Zikirleri — Cami, Hilal, Tesbih" loading="eager">
+  <div class="overlay"></div>
+  <div class="title-box">
+    <h1>RECEP AYI <span>ZİKİRLERİ</span></h1>
+    <div style="font-family:'Inter',sans-serif;font-size:.82rem;color:#c4bca5;margin-top:4px">Offline · MVVM + Clean · Room · Compose</div>
+  </div>
+</section>
+
+<main class="container">
+
+<!-- Ana sayfa tek ekran -->
+<article class="card" id="sayac">
+  <h2>Gün 12 / 30</h2>
+  <div class="sub">Recep Ayı Zikir Programı — 1000 tekrar / gün</div>
+
+  <div class="counter-area" aria-label="Sayaç">
+    <div class="counter-ring" aria-label="Bugün 842 / 1000">
+      <div class="big">842</div>
+      <div class="small">Bugün</div>
+    </div>
+    <div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;color:var(--cream);font-weight:600">YA BEDİ</div>
+      <div style="font-size:.9rem;color:#c4bca5">Gün 12 — 1000 hedef</div>
+      <div style="margin-top:6px;font-size:.85rem;color:var(--gold)">Kalan: 158</div>
+    </div>
+  </div>
+
+  <div class="controls" role="group" aria-label="Sayaç butonları">
+    <button class="btn-gold" onclick="add(1)">+1</button>
+    <button class="btn-gold" onclick="add(10)">+10</button>
+    <button class="btn-gold" onclick="add(100)">+100</button>
+    <button class="btn-dark" onclick="undo()">Undo</button>
+    <button class="btn-dark" onclick="resetDay()">Sıfırla</button>
+  </div>
+
+  <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(200,161,74,.08);border:1px solid rgba(200,161,74,.25);font-size:.88rem;color:#e6d7a8">
+    <strong>Bugünün Zikri:</strong> YA BEDİ (gün 12) — 842 / 1000 · Tamamlanınca şükür namazı + dua kaydedilir.
+  </div>
+</article>
+
+<!-- 30 Gün Listesi -->
+<article class="card" id="liste">
+  <h2>30 Günlük Program</h2>
+  <div class="sub">Sabitleştirilmiş Esma-i Hüsna · Her gün bağımsız</div>
+  <div id="zList"></div>
+</article>
+
+<!-- 29 Gün Birleşik (kural) -->
+<article class="card" id="birlesik">
+  <h2>29 Gün Senaryosu — Birleşik Gün</h2>
+  <div class="sub">Gün 29: YA BEDİ + YA VARİS birleştirilir · Bağımsız sayaçlar</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,161,74,.2);border-radius:16px;padding:16px;text-align:center">
+      <div style="font-size:.75rem;color:#a89f8a">YA BEDİ</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gb);font-weight:700" id="cYB">1000</div>
+    </div>
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,161,74,.2);border-radius:16px;padding:16px;text-align:center">
+      <div style="font-size:.75rem;color:#a89f8a">YA VARİS</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gb);font-weight:700" id="cYV">1000</div>
+    </div>
+  </div>
+
+  <div class="merge-note">
+    <strong>29. Gün Kuralı:</strong> YA BEDİ ve YA VARİS aynı gün sayılır. Her iki sayacı da 1000/1000 olana kadar program tamamlanmaz. Gün sayısı 29'dur (30 değil — birleşik gün tek sayılır).
+  </div>
+
+  <div class="controls">
+    <button class="btn-gold" onclick="add29(10,'YB')">+10 YB</button>
+    <button class="btn-gold" onclick="add29(10,'YV')">+10 YV</button>
+    <button class="btn-dark" onclick="undo29()">Undo</button>
+  </div>
+</article>
+
+<!-- Ayarlar -->
+<article class="card" id="ayarlar">
+  <h2>Ayarlar</h2>
+  <div class="sub">Bildirim · Takvim · Yedekleme</div>
+
+  <div class="setting"><span>Günlük Bildirim (12:00)</span><div class="toggle on" onclick="tog(this)"></div></div>
+  <div class="setting"><span>Yarım Kalan (16:00)</span><div class="toggle on" onclick="tog(this)"></div></div>
+  <div class="setting"><span>Önceki Eksikler (09:00)</span><div class="toggle on" onclick="tog(this)"></div></div>
+  <div class="setting"><span>Titreşim</span><div class="toggle" onclick="tog(this)"></div></div>
+  <div class="setting"><span>Ses</span><div class="toggle" onclick="tog(this)"></div></div>
+
+  <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)">
+    <strong style="color:var(--gold);font-size:.9rem">Takvim Düzeltme</strong>
+    <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="setCorr(-2)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--b);font-size:.8rem;cursor:pointer">-2</button>
+      <button onclick="setCorr(-1)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--b);font-size:.8rem;cursor:pointer">-1</button>
+      <button onclick="setCorr(0)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--b);font-size:.8rem;cursor:pointer">0</button>
+      <button onclick="setCorr(1)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--b);font-size:.8rem;cursor:pointer">+1</button>
+      <button onclick="setCorr(2)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--b);font-size:.8rem;cursor:pointer">+2</button>
+    </div>
+    <div style="margin-top:6px;font-size:.8rem;color:#c4bca5">Mevcut: <strong style="color:var(--gb)">-1 gün</strong> · Recep başlangıcı: <strong style="color:var(--gb)">01 Ocak</strong></div>
+  </div>
+</article>
+
+<!-- Tamamlanma -->
+<article class="card" id="tamamlanma">
+  <h2>Tamamlanma Ekranı</h2>
+  <div class="sub">Şükür namazı + Dua · Kalıcı kayıt</div>
+  <div class="complete-box">
+    <h3>✓ Program Tamamlandı</h3>
+    <p>29 Gün (Birleşik) — YA BEDİ 1000 / YA VARİS 1000</p>
+    <div class="pr"><div class="cb" onclick="toggleCb(this)">✓</div> Şükür Namazı (2 rekât)</div>
+    <div class="pr"><div class="cb" onclick="toggleCb(this)">✓</div> Dua (Rabbinin affı için)</div>
+    <button class="btn-gold" style="margin-top:14px;padding:12px 28px;font-size:1rem;border-radius:14px" onclick="saveComp()">Kaydet</button>
+  </div>
+</article>
+
+<!-- Yorum / bağlantı -->
+<footer>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:6px">RECEP AYI ZİKİRLERİ</div>
+  <div style="font-size:.85rem;color:#6a6354">GitHub: <a href="https://github.com/matufekci/ucaylarzikirleri" style="color:var(--gb);text-decoration:none">matufekci/ucaylarzikirleri</a> · PR #1 · Branch: <code style="color:#8a7f68">arena/09341a7d-ucaylarzikirleri</code></div>
+</footer>
+
+</main>
+
+<script>
+const z = ["YA BEDİ (1)","YA VARİS (2)","YA MÜHYİ (3)","YA MÜMİT (4)","YA HAKİM (5)","YA ADL (6)","YA LATİF (7)","YA HABİR (8)","YA BASİR (9)","YA TEVVAB (10)","YA GAFUR (11)","YA BEDİ (12)","YA VARİS (13)","YA MÜHYİ (14)","YA MÜMİT (15)","YA HAKİM (16)","YA ADL (17)","YA LATİF (18)","YA HABİR (19)","YA BASİR (20)","YA TEVVAB (21)","YA GAFUR (22)","YA BEDİ (23)","YA VARİS (24)","YA MÜHYİ (25)","YA MÜMİT (26)","YA HAKİM (27)","YA ADL (28)","YA LATİF + YA VARİS (29)","YA BEDİ + YA VARİS (30)"];
+let val = 842;
+function renderZ(){ document.getElementById('zList').innerHTML = z.map((n,i)=>`<div class="zikir-row ${i===11?'done':''}"><div class="n">${n}</div><div class="c">${i<=11? (i===11?'1000':'—'):'1000'}</div></div>`).join(''); }
+function add(n){ val=Math.min(1000,val+n); document.querySelector('.counter-ring .big').textContent=val; document.querySelector('.counter-ring').setAttribute('aria-label','Bugün '+val+' / 1000'); }
+function undo(){ val=Math.max(0,val-1); document.querySelector('.counter-ring .big').textContent=val; }
+function resetDay(){ val=0; document.querySelector('.counter-ring .big').textContent=val; }
+function add29(n,slot){ const el=slot==='YB'?'cYB':'cYV'; const cur=parseInt(document.getElementById(el).textContent); document.getElementById(el).textContent=Math.min(1000,cur+n); }
+function undo29(){ ['cYB','cYV'].forEach(id=>{const el=document.getElementById(id);el.textContent=Math.max(0,parseInt(el.textContent)-10);});}
+function toggleCb(el){el.textContent=el.textContent==='✓'?'☐':'✓';}
+function saveComp(){alert('Kaydedildi — Room veritabanı gerçek cihazda çalışacak.');}
+function tog(el){el.classList.toggle('on');}
+function setCorr(v){document.querySelector('.setting+div .sub')?.classList?.add('done');}
+window.addEventListener('load',renderZ);
+</script>
+</body>
+</html>

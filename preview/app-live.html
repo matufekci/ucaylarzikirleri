@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>RECEP AYI ZİKİRLERİ — Uygulama (GitHub Pages)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@300;400;600;800&display=swap');
+:root{--d:#0b2e1f;--e:#0d5c3f;--e2:#1a7a58;--n:#08183a;--g:#c8a14a;--gb:#e6c95a;--c:#f8f3e6;--b:#e8dcc8;--i:#0a0f1a;}
+*{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--d);color:var(--c);line-height:1.3}
+.container{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+
+/* App header */
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(200,161,74,.25);margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.app-header .brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;color:var(--c);font-weight:600;letter-spacing:-.01em}
+.app-header .brand small{display:block;font-family:'Inter',sans-serif;font-size:.72rem;color:var(--gb);letter-spacing:.14em;text-transform:uppercase;font-weight:300}
+.nav-pills{display:flex;gap:6px;flex-wrap:wrap}
+.nav-pills button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--b);padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:500;cursor:pointer;transition:.15s}
+.nav-pills button.active{background:linear-gradient(180deg,var(--g),var(--gb));color:var(--n);border-color:transparent;font-weight:700}
+.nav-pills button:hover{border-color:var(--g);color:var(--c)}
+
+/* Cards */
+.screen-card{background:linear-gradient(175deg,#0e3d2f 0%,#08183a 100%);border:1px solid rgba(200,161,74,.18);border-radius:24px;padding:24px;box-shadow:0 20px 50px rgba(4,13,38,.55),inset 0 1px 0 rgba(255,255,255,.05);margin-bottom:24px;transition:opacity .3s ease}
+.screen-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;color:var(--c);margin-bottom:4px;border-bottom:1px solid rgba(200,161,74,.2);padding-bottom:8px}
+.screen-card .subtitle{color:#b8a98a;font-size:.82rem;margin-bottom:16px}
+
+/* Counter section */
+.counter-wrap{display:flex;justify-content:center;margin:18px 0}
+.counter-ring{width:160px;height:160px;border-radius:50%;border:3px solid var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 35%,#1a7a58,#0b2e1f);box-shadow:0 0 0 6px rgba(200,161,74,.15),inset 0 0 30px rgba(200,161,74,.1);position:relative}
+.counter-ring .val{font-size:2.4rem;font-weight:800;color:var(--c);line-height:1.1;letter-spacing:-.03em}
+.counter-ring .label{font-size:.78rem;color:var(--gb);font-weight:500;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}
+.counter-ring .sub{font-size:.72rem;color:#a89f8a;margin-top:4px}
+
+/* Buttons */
+.btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px;margin-top:14px}
+.btn{padding:10px 6px;border-radius:12px;border:none;font-weight:700;font-size:.9rem;cursor:pointer;transition:.15s;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
+.btn.plus{background:linear-gradient(180deg,var(--g),var(--gb));color:var(--n)}
+.btn.plus:active{transform:translateY(1px)}
+.btn.undo{background:#162e3a;color:var(--b);border:1px solid rgba(255,255,255,.12)}
+.btn.reset{background:#4a2020;color:var(--c);border:1px solid rgba(200,80,80,.35)}
+.btn.complete{background:linear-gradient(180deg,#1a7a58,#0d5c3f);color:var(--c);border:1px solid rgba(200,161,74,.25)}
+
+/* Stats row */
+.stats-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.stat-chip{flex:1;min-width:110px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 10px;text-align:center}
+.stat-chip .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;color:var(--gb);font-weight:600}
+.stat-chip .txt{font-size:.72rem;color:#c4bca5;margin-top:2px}
+
+/* List */
+.zikir-list{margin-top:12px}
+.zikir-row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.07);margin-bottom:6px;background:rgba(255,255,255,.03)}
+.zikir-row.active{border-color:rgba(200,161,74,.35);background:rgba(200,161,74,.08)}
+.zikir-row .name{flex:1;font-weight:600;color:var(--c);font-size:.92rem}
+.zikir-row .count{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--gb);font-weight:700;min-width:60px;text-align:right}
+.zikir-row .check{width:26px;height:26px;border-radius:50%;border:2px solid rgba(200,161,74,.5);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--gb);flex-shrink:0;cursor:pointer;transition:.15s}
+.zikir-row .check.done{background:var(--g);color:var(--n);border-color:var(--g);font-weight:800}
+
+/* Settings toggles */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.toggle-row span{font-size:.9rem;color:var(--b)}
+.toggle{position:relative;width:46px;height:26px;background:#2e3a2f;border-radius:999px;cursor:pointer;transition:.2s;border:1px solid rgba(255,255,255,.1)}
+.toggle.on{background:linear-gradient(180deg,var(--e),var(--e2))}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--c);transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.toggle.on::after{left:23px}
+
+/* Calendar / date picker sim */
+.date-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.date-cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:.15s}
+.date-cell:hover{border-color:var(--g)}
+.date-cell .d{font-size:.72rem;color:#a89f8a}
+.date-cell .v{font-size:1.1rem;font-weight:700;color:var(--c)}
+.date-cell.sel{border-color:var(--g);background:rgba(200,161,74,.1);color:var(--gb)}
+
+/* Notification settings */
+.notif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.notif-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}
+.notif-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gb);margin-bottom:6px}
+.notif-card p{font-size:.85rem;color:#c4bca5}
+.notif-card .time{font-family:'Inter',sans-serif;font-weight:700;color:var(--c);font-size:1.1rem;margin-top:6px}
+
+/* Completion screen */
+.completion-box{background:linear-gradient(180deg,#0f3d2b,#08183a);border:1px solid rgba(200,161,74,.3);border-radius:22px;padding:28px;text-align:center;margin-top:12px}
+.completion-box h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gb);margin-bottom:8px}
+.completion-box .prayer{display:inline-flex;align-items:center;gap:8px;margin:6px 0;padding:8px 16px;background:rgba(255,255,255,.06);border-radius:999px;border:1px solid rgba(255,255,255,.1);font-size:.9rem;color:var(--c)}
+.completion-box .prayer .cb{width:20px;height:20px;border-radius:4px;border:2px solid var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--g);cursor:pointer}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,46,31,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(200,161,74,.2);padding:8px 0;display:flex;justify-content:center;gap:8px;z-index:100}
+.bottom-nav button{background:transparent;border:none;color:#b8a98a;font-size:.75rem;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;font-weight:500}
+.bottom-nav button.active{color:var(--gb);background:rgba(200,161,74,.1);font-weight:700}
+
+/* Responsive */
+@media(max-width:640px){.counter-ring{width:130px;height:130px}.counter-ring .val{font-size:2rem}.app-header .brand{font-size:1.25rem}.nav-pills button{padding:5px 8px;font-size:.7rem}}
+</style>
+</head>
+<body>
+
+<div class="app-header container">
+  <div class="brand">RECEP AYI <small>ZİKİRLERİ</small></div>
+  <div class="nav-pills">
+    <button class="active" onclick="showTab('home',this)">Ana</button>
+    <button onclick="showTab('counter',this)">Sayaç</button>
+    <button onclick="showTab('list',this)">Liste</button>
+    <button onclick="showTab('history',this)">Tarihçe</button>
+    <button onclick="showTab('stats',this)">İstatistik</button>
+    <button onclick="showTab('settings',this)">Ayarlar</button>
+    <button onclick="showTab('complete',this)">Tamam</button>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="tab-home" class="screen-card">
+  <h2>Ana Ekran — Gün 12 / 30</h2>
+  <div class="subtitle">Recep Ayı · Program: 30 Gün · Hedef: 1000 / gün</div>
+
+  <div class="counter-wrap">
+    <div class="counter-ring" id="mainRing">
+      <div class="val" id="mainDay">12</div>
+      <div class="label">Gün</div>
+      <div class="sub">/ 30</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-chip"><div class="num" id="sToday">842</div><div class="txt">Bugün (YB)</div></div>
+    <div class="stat-chip"><div class="num" id="sVaris">640</div><div class="txt">Varis</div></div>
+    <div class="stat-chip"><div class="num" id="sDone">3</div><div class="txt">Tamamlanan</div></div>
+  </div>
+
+  <div class="btn-grid">
+    <button class="btn plus" onclick="add(1)">+1</button>
+    <button class="btn plus" onclick="add(10)">+10</button>
+    <button class="btn plus" onclick="add(100)">+100</button>
+    <button class="btn undo" onclick="undo()">↩ Undo</button>
+    <button class="btn reset" onclick="resetDay()">Sıfırla</button>
+    <button class="btn complete" onclick="completeSlot()">Tamamla</button>
+  </div>
+
+  <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(200,161,74,.08);border:1px solid rgba(200,161,74,.2);font-size:.82rem;color:#e6d7a8">
+    <strong style="color:var(--gb)">Bugünün Zikri:</strong> <span id="todayZikir">YA BEDİ (gün 12 / 30)</span> · <strong style="color:var(--gb)">Kalan:</strong> <span id="todayLeft">158</span> / 1000
+  </div>
+</section>
+
+<!-- COUNTER (29-day merge) -->
+<section id="tab-counter" class="screen-card" style="display:none">
+  <h2>Sayaç — Gün 29 (Birleşik)</h2>
+  <div class="subtitle">YA BEDİ + YA VARİS · Bağımsız Sayaçlar · Tamamlama: her ikisi 1000</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px">
+    <div style="background:rgba(255,255,255,.05);border-radius:18px;padding:16px;text-align:center;border:1px solid rgba(200,161,74,.15)">
+      <div style="font-size:.75rem;color:#a89f8a;text-transform:uppercase;letter-spacing:.08em">YA BEDİ</div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:var(--gb);font-weight:700;margin:4px 0" id="cYB">1000</div>
+      <div style="font-size:.8rem;color:#c4bca5">Hedef: 1000</div>
+    </div>
+    <div style="background:rgba(255,255,255,.05);border-radius:18px;padding:16px;text-align:center;border:1px solid rgba(200,161,74,.15)">
+      <div style="font-size:.75rem;color:#a89f8a;text-transform:uppercase;letter-spacing:.08em">YA VARİS</div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;color:var(--gb);font-weight:700;margin:4px 0" id="cYV">1000</div>
+      <div style="font-size:.8rem;color:#c4bca5">Hedef: 1000</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(200,161,74,.12);border:1px solid rgba(200,161,74,.35);text-align:center;font-weight:700;color:var(--gb)">✓ Program Tamamlandı (29. Gün Birleşik).</div>
+  <div class="btn-grid" style="margin-top:10px">
+    <button class="btn plus" onclick="add29(1,'YB')">+1 YB</button>
+    <button class="btn plus" onclick="add29(10,'YB')">+10 YB</button>
+    <button class="btn plus" onclick="add29(1,'YV')">+1 YV</button>
+    <button class="btn undo" onclick="undo29()">Undo</button>
+  </div>
+</section>
+
+<!-- LIST -->
+<section id="tab-list" class="screen-card" style="display:none">
+  <h2>Zikir Listesi — 30 Gün</h2>
+  <div class="subtitle">Sabitleştirilmiş program · Her gün 1000 tekrarı</div>
+  <div class="zikir-list" id="zList"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="tab-history" class="screen-card" style="display:none">
+  <h2>Tarihçe — Filtreli</h2>
+  <div class="subtitle">Son 7 gün · Tamamlanan / Eksik / Karışık</div>
+  <div class="zikir-list" id="hList"></div>
+</section>
+
+<!-- STATS -->
+<section id="tab-stats" class="screen-card" style="display:none">
+  <h2>İstatistikler</h2>
+  <div class="subtitle">Program ilerlemesi · Günlük ortalama · Tamamlama oranı</div>
+  <div class="stats-row">
+    <div class="stat-chip"><div class="num">12</div><div class="txt">Aktif Gün</div></div>
+    <div class="stat-chip"><div class="num">3</div><div class="txt">Tamamlanan</div></div>
+    <div class="stat-chip"><div class="num">842</div><div class="txt">Ortalama / Gün</div></div>
+    <div class="stat-chip"><div class="num">25%</div><div class="txt">Program</div></div>
+  </div>
+  <div style="margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:.9rem;color:#c4bca5;line-height:1.6">
+    <strong style="color:var(--gb)">29 Gün Senaryosu:</strong> Gün 29'de YA BEDİ + YA VARİS birleşir; bağımsız sayaçlar korunur. Tamamlama yalnızca her ikisi de 1000 olduğu zaman gerçekleşir. Gün sayısı 29'dur (30 değil — birleşik gün tek sayılır).
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" class="screen-card" style="display:none">
+  <h2>Ayarlar</h2>
+  <div class="subtitle">Bildirim · Takvim · Program · Yedekleme</div>
+
+  <div style="margin-top:6px">
+    <div class="toggle-row"><span>Günlük Bildirim (12:00)</span><div class="toggle on" onclick="toggle(this)"></div></div>
+    <div class="toggle-row"><span>Yarım Kalan (16:00)</span><div class="toggle on" onclick="toggle(this)"></div></div>
+    <div class="toggle-row"><span>Önceki Eksikler (09:00)</span><div class="toggle on" onclick="toggle(this)"></div></div>
+    <div class="toggle-row"><span>Titreşim</span><div class="toggle" onclick="toggle(this)"></div></div>
+    <div class="toggle-row"><span>Ses</span><div class="toggle" onclick="toggle(this)"></div></div>
+  </div>
+
+  <div style="margin-top:14px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)">
+    <h3 style="font-family:'Cormorant Garamond',serif;color:var(--gb);font-size:1.1rem;margin-bottom:6px">Takvim Düzeltme</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <button onclick="setCorr(-2)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--b);font-size:.8rem;cursor:pointer">-2</button>
+      <button onclick="setCorr(-1)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--b);font-size:.8rem;cursor:pointer">-1</button>
+      <button onclick="setCorr(0)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--b);font-size:.8rem;cursor:pointer">0</button>
+      <button onclick="setCorr(1)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--b);font-size:.8rem;cursor:pointer">+1</button>
+      <button onclick="setCorr(2)" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--b);font-size:.8rem;cursor:pointer">+2</button>
+    </div>
+    <div style="font-size:.82rem;color:#c4bca5">Mevcut düzeltme: <strong id="corrVal" style="color:var(--gb)">-1</strong> gün · Recep başlangıcı: <strong style="color:var(--gb)">01 Ocak</strong></div>
+  </div>
+
+  <div class="date-card" style="margin-top:14px">
+    <div class="date-cell sel"><div class="d">Recep</div><div class="v">01</div></div>
+    <div class="date-cell"><div class="d">Recep</div><div class="v">02</div></div>
+    <div class="date-cell"><div class="d">Recep</div><div class="v">03</div></div>
+    <div class="date-cell"><div class="d">Recep</div><div class="v">04</div></div>
+    <div class="date-cell"><div class="d">Recep</div><div class="v">05</div></div>
+    <div class="date-cell"><div class="d">…</div><div class="v">29</div></div>
+    <div class="date-cell"><div class="d">…</div><div class="v">30</div></div>
+  </div>
+
+  <div class="notif-grid" style="margin-top:14px">
+    <div class="notif-card"><h4>Günlük 12:00</h4><p>Zikir programı başlayacak.</p><div class="time">12:00</div></div>
+    <div class="notif-card"><h4>Yarım Kalan 16:00</h4><p>Henüz tamamlanmadı.</p><div class="time">16:00</div></div>
+    <div class="notif-card"><h4>Eksik 09:00</h4><p>Dün eksik kaldı.</p><div class="time">09:00</div></div>
+  </div>
+</section>
+
+<!-- COMPLETION -->
+<section id="tab-complete" class="screen-card" style="display:none">
+  <h2>Tamamlanma — Gün 29 / 30</h2>
+  <div class="subtitle">Şükür Namazı + Dua · Kalıcı kayıt (Room)</div>
+  <div class="completion-box">
+    <h3>✓ Zikir Programı Tamamlandı</h3>
+    <p style="color:#c4bca5;font-size:.92rem;margin:8px 0">29 gün (birleşik) — YA BEDİ 1000 / YA VARİS 1000</p>
+    <div class="prayer"><div class="cb" onclick="toggleCb(this)">✓</div> Şükür Namazı (2 rekât)</div>
+    <div class="prayer"><div class="cb" onclick="toggleCb(this)">✓</div> Dua (Rabbinin affı için)</div>
+    <button class="btn complete" style="margin-top:14px;padding:12px 28px;font-size:1rem;border-radius:14px" onclick="saveCompletion()">Kaydet</button>
+  </div>
+</section>
+
+</main>
+
+<div class="bottom-nav" aria-label="Alt navigasyon">
+  <button class="active" onclick="showTab('home',this)">Ana</button>
+  <button onclick="showTab('counter',this)">Sayaç</button>
+  <button onclick="showTab('list',this)">Liste</button>
+  <button onclick="showTab('history',this)">Tarihçe</button>
+  <button onclick="showTab('stats',this)">İstatistik</button>
+  <button onclick="showTab('settings',this)">Ayarlar</button>
+  <button onclick="showTab('complete',this)">Tamam</button>
+</div>
+
+<script>
+// Data
+const zikirNames = [
+  "YA BEDİ (1)","YA VARİS (2)","YA MÜHYİ (3)","YA MÜMİT (4)","YA HAKİM (5)",
+  "YA ADL (6)","YA LATİF (7)","YA HABİR (8)","YA BASİR (9)","YA TEVVAB (10)",
+  "YA GAFUR (11)","YA BEDİ (12)","YA VARİS (13)","YA MÜHYİ (14)","YA MÜMİT (15)",
+  "YA HAKİM (16)","YA ADL (17)","YA LATİF (18)","YA HABİR (19)","YA BASİR (20)",
+  "YA TEVVAB (21)","YA GAFUR (22)","YA BEDİ (23)","YA VARİS (24)","YA MÜHYİ (25)",
+  "YA MÜMİT (26)","YA HAKİM (27)","YA ADL (28)","YA LATİF + YA VARİS (29)","YA BEDİ + YA VARİS (30)"
+];
+let dayData = {day:12, yb:842, yv:640, completed:[1,2,3], selectedZikir:"YA BEDİ (gün 12 / 30)", left:158};
+let corr = -1;
+
+function renderZList(){
+  const container = document.getElementById('zList');
+  container.innerHTML = '';
+  zikirNames.forEach((n,i)=>{
+    const el = document.createElement('div');
+    el.className = 'zikir-row' + (i===11 ? ' active' : '');
+    const done = dayData.completed.includes(i+1);
+    el.innerHTML = `<div class="name">${n}</div><div class="count">${done ? '1000' : '—'}</div><div class="check ${done?'done':''}" onclick="toggleDone(${i+1})">${done?'✓':'·'}</div>`;
+    container.appendChild(el);
+  });
+}
+function renderHistory(){
+  const h = document.getElementById('hList');
+  h.innerHTML = '';
+  const days = [
+    {d:'11 Ocak', s:'842 / 1000', c:'Eksik'},
+    {d:'10 Ocak', s:'1000 / 1000', c:'Tamam'},
+    {d:'09 Ocak', s:'720 / 1000', c:'Eksik'},
+    {d:'08 Ocak', s:'1000 / 1000', c:'Tamam'},
+    {d:'07 Ocak', s:'910 / 1000', c:'Eksik'},
+    {d:'06 Ocak', s:'1000 / 1000', c:'Tamam'},
+    {d:'05 Ocak', s:'680 / 1000', c:'Eksik'}
+  ];
+  days.forEach(x=>{
+    const el = document.createElement('div');
+    el.className = 'zikir-row';
+    el.innerHTML = `<div class="name">${x.d}</div><div class="count">${x.s}</div><div style="font-size:.75rem;color:#a89f8a">${x.c}</div>`;
+    h.appendChild(el);
+  });
+}
+function showTab(id, btn){
+  document.querySelectorAll('.screen-card').forEach(s=>s.style.display='none');
+  document.getElementById('tab-'+id).style.display='block';
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-pills button').forEach(b=>b.classList.remove('active'));
+  if(btn){btn.classList.add('active')}
+  // sync bottom nav
+  document.querySelectorAll('.bottom-nav button').forEach(b=>{
+    if(b.textContent.trim().toLowerCase()==id.toLowerCase()||
+       (id==='counter'&&b.textContent.trim()=='Sayaç')||
+       (id==='list'&&b.textContent.trim()=='Liste')||
+       (id==='history'&&b.textContent.trim()=='Tarihçe')||
+       (id==='stats'&&b.textContent.trim()=='İstatistik')||
+       (id==='settings'&&b.textContent.trim()=='Ayarlar')||
+       (id==='complete'&&b.textContent.trim()=='Tamam')){
+      b.classList.add('active');
+    }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function add(n){
+  dayData.yb = Math.min(1000, dayData.yb+n); dayData.yv = Math.min(1000, dayData.yv+n);
+  dayData.left = Math.max(0, 1000 - dayData.yb);
+  if(dayData.yb>=1000 && dayData.yv>=1000) dayData.completed.push(dayData.day);
+  updateUI();
+}
+function undo(){
+  dayData.yb = Math.max(0, dayData.yb-1); dayData.yv = Math.max(0, dayData.yv-1);
+  dayData.left = Math.max(0, 1000 - dayData.yb);
+  updateUI();
+}
+function resetDay(){ if(confirm('Sıfırlanacak?')){dayData.yb=0;dayData.yv=0;dayData.completed=[1,2,3];updateUI();} }
+function completeSlot(){ dayData.completed.push(dayData.day); dayData.yb=1000; updateUI(); }
+function add29(n,slot){
+  if(slot==='YB') document.getElementById('cYB').textContent = Math.min(1000, parseInt(document.getElementById('cYB').textContent)+n);
+  else document.getElementById('cYV').textContent = Math.min(1000, parseInt(document.getElementById('cYV').textContent)+n);
+}
+function undo29(){ document.getElementById('cYB').textContent = Math.max(0, parseInt(document.getElementById('cYB').textContent)-10); document.getElementById('cYV').textContent = Math.max(0, parseInt(document.getElementById('cYV').textContent)-10); }
+function updateUI(){
+  document.getElementById('sToday').textContent = dayData.yb;
+  document.getElementById('sVaris').textContent = dayData.yv;
+  document.getElementById('sDone').textContent = dayData.completed.length;
+  document.getElementById('todayZikir').textContent = dayData.selectedZikir;
+  document.getElementById('todayLeft').textContent = dayData.left;
+  document.getElementById('mainDay').textContent = dayData.day;
+  renderZList(); renderHistory();
+}
+function toggleDone(n){ const idx = dayData.completed.indexOf(n); if(idx>-1) dayData.completed.splice(idx,1); else dayData.completed.push(n); renderZList(); }
+function toggle(b){ b.classList.toggle('on'); }
+function setCorr(v){ corr=v; document.getElementById('corrVal').textContent = (v>=0?'+':'')+v; }
+function toggleCb(el){ el.textContent = el.textContent==='✓'?'☐':'✓'; }
+function saveCompletion(){ alert('Kaydedildi (simülasyon) — Room veritabanı gerçek cihazda çalışacak.'); }
+
+// Init
+window.addEventListener('load',()=>{ renderZList(); renderHistory(); updateUI(); });
+</script>
+</body>
+</html>
